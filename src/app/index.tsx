@@ -3,15 +3,14 @@ import { StyleSheet, Text } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { colors, spacing } from '@/constants/theme';
+import { PlanPreview } from '@/components/PlanPreview';
+import { plan } from '@/data/data';
 
 export default function Home() {
   return (
     <Screen>
-      <Text style={styles.title}>SWOLE</Text>
-      <Text style={styles.body}>Edit src/app/index.tsx to get started.</Text>
-      <Link href="/about" style={styles.link}>
-        Go to About
-      </Link>
+      <PlanPreview plan={plan}>
+      </PlanPreview>
     </Screen>
   );
 }
