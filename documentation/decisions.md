@@ -94,3 +94,10 @@ Each entry has three parts: **Decision** (what was chosen), **Why** (the reason)
 
 ### Units
 - Is weight always kg?
+
+### Web Version
+- **Idea** have a Web version for the app too
+- **Open**
+  -What is the purpose of the web app?
+  -Should it be an easier way to manage plas?
+  -Maybe a good way too to display analytics

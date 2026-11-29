@@ -4,27 +4,41 @@ import { plan } from '@/data/data';
 import { Card } from 'expo-router/build/react-navigation/stack/views/Stack/Card.js';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/constants/theme';
+import { PreviewItem } from './PreviewItem';
 
 export function PlanPreview({ plan }: { plan: Plan }) {
     return (
         <View style={[styles.card]}>
-            <Text style={[styles.planName]}>{plan.name}</Text>
-            <Text style={[styles.lastTrained]}>Last trained: {new Date(plan.dateModified).toLocaleDateString()}</Text>
-            
+            <View style={[styles.cardHeader]}>
+                <Text style={[styles.planName]}>{plan.name}</Text>
+                <Text style={[styles.lastTrained]}>Last trained: {new Date(plan.dateModified).toLocaleDateString()}</Text>
+            </View>
+            {plan.days.map(day => <PreviewItem plannedDay={day}></PreviewItem>)}
         </View>
     )
 }
 
 const styles = StyleSheet.create({
+    cardHeader: {
+        borderBottomWidth: 5,
+        borderBottomColor: "black",
+        borderStyle: "solid",
+        marginBottom: 15,
+        width: "100%",
+        paddingVertical: 10,
+        paddingHorizontal: 10
+    },
     card: {
         flexDirection: "column",
-        flex: 1,
         borderRadius: "3%",
         backgroundColor: colors.cardBackground,
         boxShadow: "0 2px 5px black",
-        maxWidth: "50em",
-        maxHeight: "100em",
-        margin: "1em"
+        width: "90%",
+        height: "90%",
+        maxHeight: 700,
+        maxWidth: 800,
+        margin: 5,
+        alignItems: "center"
     },
     planName: {
         textAlign: "center",

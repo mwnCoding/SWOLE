@@ -18,5 +18,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: spacing.md,
     backgroundColor: colors.background,
+    alignItems: "center"
   },
 });
