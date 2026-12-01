@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Plan } from '@/types/types';
+import { Day, Plan } from '@/types/types';
 import { plan } from '@/data/data';
 import { Card } from 'expo-router/build/react-navigation/stack/views/Stack/Card.js';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/constants/theme';
 import { PreviewItem } from './PreviewItem';
+import { router } from 'expo-router';
 
 export function PlanPreview({ plan }: { plan: Plan }) {
     return (
@@ -13,9 +14,14 @@ export function PlanPreview({ plan }: { plan: Plan }) {
                 <Text style={[styles.planName]}>{plan.name}</Text>
                 <Text style={[styles.lastTrained]}>Last trained: {new Date(plan.dateModified).toLocaleDateString()}</Text>
             </View>
-            {plan.days.map(day => <PreviewItem plannedDay={day}></PreviewItem>)}
+            {plan.days.map(day => <PreviewItem plannedDay={day} onPress={openDay} key={day.id}></PreviewItem>)}
         </View>
     )
+}
+
+function openDay(day: Day) {
+    console.log("Preview Item pressed");
+    router.push( { pathname: "/day/[id]", params: { id: day.id } });
 }
 
 const styles = StyleSheet.create({

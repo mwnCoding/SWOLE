@@ -1,12 +1,13 @@
 import { Day, PlannedExercise } from "@/types/types";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-export function PreviewItem({ plannedDay }: { plannedDay: Day }) {
+export function PreviewItem({ plannedDay, onPress }: { plannedDay: Day, onPress?: (day: Day) => void }) {
     return (
-        <View style={[styles.container]}>
+        <Pressable
+            style={[styles.container]}
+            onPress={() => onPress?.(plannedDay)}>  
             <Text style={[styles.planName]}>{plannedDay.name}</Text>
-            {/* <Text styl={[]}>Last trained: </Text> */}
-        </View>
+        </Pressable>
     );
 }
 
