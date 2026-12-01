@@ -1,21 +1,21 @@
 import type { ReactNode } from 'react';
 import { Day, Plan } from '@/types/types';
 import { plan } from '@/data/data';
-import { Card } from 'expo-router/build/react-navigation/stack/views/Stack/Card.js';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '@/constants/theme';
 import { PreviewItem } from './PreviewItem';
 import { router } from 'expo-router';
+import { Card } from '@/components/Card';
 
 export function PlanPreview({ plan }: { plan: Plan }) {
     return (
-        <View style={[styles.card]}>
+        <Card>
             <View style={[styles.cardHeader]}>
                 <Text style={[styles.planName]}>{plan.name}</Text>
                 <Text style={[styles.lastTrained]}>Last trained: {new Date(plan.dateModified).toLocaleDateString()}</Text>
             </View>
             {plan.days.map(day => <PreviewItem plannedDay={day} onPress={openDay} key={day.id}></PreviewItem>)}
-        </View>
+        </Card>
     )
 }
 
