@@ -10,14 +10,12 @@ export default function Day() {
 
     if(!day) {
         return <Screen><Text>Day not found</Text></Screen>
+    } else {
+        return(
+            <Screen>
+                <DayPreview day={day}></DayPreview>
+            </Screen>
+        );
     }
-    else {
 
-    }
-
-    return(
-        <Screen>
-            <DayPreview day={day}></DayPreview>
-        </Screen>
-    )
 }

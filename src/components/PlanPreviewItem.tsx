@@ -1,5 +1,5 @@
 import { Day } from "@/types/types";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
 export function PlanPreviewItem({ plannedDay, onPress }: { plannedDay: Day, onPress?: (day: Day) => void }) {
     return (
