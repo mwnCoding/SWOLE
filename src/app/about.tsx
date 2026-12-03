@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 
-import { Screen } from '@/components/Screen';
+import { Screen } from '@/components/UI/Screen';
 import { colors } from '@/constants/theme';
 
 export default function About() {

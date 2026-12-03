@@ -9,6 +9,7 @@ export interface Plan {
 export interface Day {
     id: string;
     name: string;
+    dateLastTrained: string;
     plannedExercises: Array<PlannedExercise>;
 }
 

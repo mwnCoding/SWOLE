@@ -9,6 +9,7 @@ export const plan: Plan = {
         {
             id: "1d",
             name: "Pull",
+            dateLastTrained: "2026-11-23",
             plannedExercises: [
                 {
                     id: "1pe",
